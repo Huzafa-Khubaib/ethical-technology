@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { contactSchema } from "@/lib/validations";
 import { budgetRanges, serviceOptions } from "@/data/services";
@@ -19,7 +20,7 @@ type FormValues = {
 };
 
 const fieldClass =
-  "w-full border-0 border-b border-[#E5E5E5] bg-transparent px-0 py-3 text-sm text-ink-800 outline-none transition focus:border-purple-600 dark:border-white/20 dark:text-white";
+  "peer w-full border-0 border-b border-[var(--card-border)] bg-transparent px-0 pb-3 pt-6 text-sm text-foreground outline-none transition-colors focus:border-[#22D3EE]";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -29,6 +30,7 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(contactSchema),
@@ -77,28 +79,32 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" error={errors.name?.message}>
+        <Field label="Your name" error={errors.name?.message} filled={Boolean(watch("name"))}>
           <input
             {...register("name")}
             className={fieldClass}
             autoComplete="name"
-            placeholder="Your name"
+            placeholder=" "
           />
         </Field>
-        <Field label="Your email" error={errors.email?.message}>
+        <Field label="Your email" error={errors.email?.message} filled={Boolean(watch("email"))}>
           <input
             {...register("email")}
             type="email"
             className={fieldClass}
             autoComplete="email"
-            placeholder="Your email"
+            placeholder=" "
           />
         </Field>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Company / Service" error={errors.service?.message}>
-          <select {...register("service")} className={fieldClass} defaultValue="">
+        <Field label="Company / Service" error={errors.service?.message} filled={Boolean(watch("service"))}>
+          <select
+            {...register("service")}
+            className={cn(fieldClass, !watch("service") && "text-transparent")}
+            defaultValue=""
+          >
             <option value="" disabled>
               Company / Service
             </option>
@@ -109,19 +115,23 @@ export function ContactForm() {
             ))}
           </select>
         </Field>
-        <Field label="Phone Number" error={errors.phone?.message}>
+        <Field label="Phone Number" error={errors.phone?.message} filled={Boolean(watch("phone"))}>
           <input
             {...register("phone")}
             type="tel"
             className={fieldClass}
             autoComplete="tel"
-            placeholder="Phone Number"
+            placeholder=" "
           />
         </Field>
       </div>
 
-      <Field label="Budget range" error={errors.budget?.message}>
-        <select {...register("budget")} className={fieldClass} defaultValue="">
+      <Field label="Budget range" error={errors.budget?.message} filled={Boolean(watch("budget"))}>
+        <select
+          {...register("budget")}
+          className={cn(fieldClass, !watch("budget") && "text-transparent")}
+          defaultValue=""
+        >
           <option value="" disabled>
             Budget range
           </option>
@@ -133,12 +143,16 @@ export function ContactForm() {
         </select>
       </Field>
 
-      <Field label="Your message (optional)" error={errors.message?.message}>
+      <Field
+        label="Your message (optional)"
+        error={errors.message?.message}
+        filled={Boolean(watch("message"))}
+      >
         <textarea
           {...register("message")}
           rows={4}
           className={cn(fieldClass, "resize-y")}
-          placeholder="Your message (optional)"
+          placeholder=" "
         />
       </Field>
 
@@ -160,14 +174,40 @@ export function ContactForm() {
       ) : null}
 
       <Button type="submit" variant="gradient" size="lg" disabled={isSubmitting}>
-        {isSubmitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            Sending…
-          </>
-        ) : (
-          "Submit"
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          {isSubmitting ? (
+            <motion.span
+              key="loading"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              className="inline-flex items-center gap-2"
+            >
+              <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden />
+              Sending…
+            </motion.span>
+          ) : status === "success" ? (
+            <motion.span
+              key="success"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              className="inline-flex items-center gap-2"
+            >
+              <CheckCircle2 className="h-4 w-4" aria-hidden />
+              Sent
+            </motion.span>
+          ) : (
+            <motion.span
+              key="idle"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+            >
+              Submit
+            </motion.span>
+          )}
+        </AnimatePresence>
       </Button>
     </form>
   );
@@ -176,18 +216,27 @@ export function ContactForm() {
 function Field({
   label,
   error,
+  filled,
   children,
 }: {
   label: string;
   error?: string;
+  filled?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <label className="block space-y-1 text-sm font-medium">
-      <span className="sr-only">{label}</span>
+    <label className="group relative block text-sm font-medium">
       {children}
+      <span
+        className={cn(
+          "pointer-events-none absolute left-0 top-6 origin-left text-sm font-normal text-[var(--muted)] transition-transform duration-200 group-focus-within:-translate-y-5 group-focus-within:scale-90",
+          filled && "-translate-y-5 scale-90 text-[#BB9AFF]"
+        )}
+      >
+        {label}
+      </span>
       {error ? (
-        <span className="block text-xs font-normal text-red-500">{error}</span>
+        <span className="mt-1 block text-xs font-normal text-red-400">{error}</span>
       ) : null}
     </label>
   );

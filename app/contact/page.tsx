@@ -5,7 +5,13 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import dynamic from "next/dynamic";
 import { ContactForm } from "@/components/sections/ContactForm";
+
+const Globe = dynamic(
+  () => import("@/components/motion/Globe").then((mod) => mod.Globe),
+  { loading: () => <div className="h-64" /> }
+);
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -70,6 +76,7 @@ export default function ContactPage() {
                 <li>• Honest timelines before kickoff</li>
                 <li>• Client data privacy by default</li>
               </ul>
+              <Globe />
             </aside>
           </Reveal>
 

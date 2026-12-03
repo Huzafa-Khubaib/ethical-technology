@@ -1,15 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Spline_Sans_Mono } from "next/font/google";
 import { company } from "@/data/company";
 import { absoluteUrl } from "@/lib/utils";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { SiteShell } from "@/components/layout/SiteShell";
 import "./globals.css";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const spline = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-spline",
   display: "swap",
 });
 
@@ -65,8 +78,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full`} suppressHydrationWarning>
-      <body className="flex min-h-full flex-col antialiased">
+    <html
+      lang="en"
+      className={`${inter.variable} ${jakarta.variable} ${spline.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-full flex-col font-sans antialiased">
         <ThemeProvider>
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>

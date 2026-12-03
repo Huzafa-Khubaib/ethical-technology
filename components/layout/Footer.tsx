@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto bg-[#17161A] text-white">
+    <footer className="relative z-10 mt-auto border-t border-white/10 bg-[#0F0E12]/90 text-white backdrop-blur-xl">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <Logo variant="light" stacked />

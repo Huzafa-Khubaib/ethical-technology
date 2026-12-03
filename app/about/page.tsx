@@ -8,6 +8,8 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { LineReveal } from "@/components/motion/LineReveal";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
 
 export const metadata: Metadata = {
   title: "About",
@@ -25,42 +27,28 @@ export default function AboutPage() {
       <section className="section-pad bg-section-alt">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2">
-            <Reveal>
+            <div>
               <SectionHeading
                 align="left"
                 title="Where People & **Technology** Meet"
                 description={`Mission: ${company.mission}.`}
                 className="mb-4"
               />
-              <div className="space-y-4">
-                {company.story.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="muted text-base leading-relaxed"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-full bg-purple-50 dark:bg-purple-600/10">
-                <Image
-                  src="/illustrations/hero-banner.svg"
-                  alt="Ethical Technology team"
-                  fill
-                  className="object-contain p-8"
-                  sizes="420px"
-                />
-              </div>
-            </Reveal>
+              <LineReveal lines={company.story.paragraphs} />
+            </div>
+            <ParallaxImage
+              src="/illustrations/hero-banner.svg"
+              alt="Ethical Technology team"
+              fit="contain"
+              className="mx-auto aspect-square w-full max-w-md rounded-full bg-[var(--card)]"
+            />
           </div>
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {company.stats.map((stat, index) => (
               <Reveal key={stat.label} delay={index * 0.04}>
                 <Card className="text-center" hover={false}>
-                  <p className="text-3xl font-bold text-purple-600">
+                  <p className="bg-gradient-to-r from-[#BB9AFF] via-[#ADC6FF] to-[#22D3EE] bg-clip-text text-3xl font-bold text-transparent">
                     <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                   </p>
                   <p className="muted mt-2 text-sm">{stat.label}</p>

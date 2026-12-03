@@ -6,17 +6,17 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-purple-600 text-white hover:bg-purple-700 border border-purple-600",
+    "bg-gradient-to-r from-[#7C3AED] to-[#004395] text-white border-0 shadow-lg shadow-[#7C3AED]/30",
   gradient:
-    "bg-gradient-to-r from-purple-600 to-purple-800 text-white border-0 hover:brightness-110",
+    "bg-gradient-to-r from-[#7C3AED] to-[#004395] text-white border-0 shadow-lg shadow-[#7C3AED]/35 hover:shadow-[#22D3EE]/30",
   secondary:
-    "bg-white text-ink-900 border border-ink-900 hover:bg-ink-100 dark:bg-transparent dark:text-white dark:border-white/40",
+    "border border-[var(--card-border)] bg-white/5 text-foreground backdrop-blur-xl hover:bg-white/10",
   dark: "bg-ink-900 text-white hover:bg-black border border-ink-900",
   outline:
-    "border border-ink-900/20 bg-transparent text-ink-900 hover:border-purple-600 hover:text-purple-600 dark:text-white dark:border-white/20",
-  ghost: "bg-transparent text-ink-900 hover:bg-ink-100 dark:text-white dark:hover:bg-white/5",
+    "border border-[var(--card-border)] bg-transparent text-foreground hover:border-[#22D3EE]",
+  ghost: "bg-transparent text-foreground hover:bg-white/5",
   white:
-    "bg-white text-purple-700 border border-white hover:bg-purple-50 shadow-sm",
+    "bg-white text-[#3F008E] border border-white hover:bg-purple-50 shadow-sm",
 };
 
 const sizes: Record<Size, string> = {
@@ -49,7 +49,7 @@ export function Button({
   ...props
 }: ButtonAsButton | ButtonAsLink) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-medium transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 font-medium transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:transform-none",
     variants[variant],
     sizes[size],
     className

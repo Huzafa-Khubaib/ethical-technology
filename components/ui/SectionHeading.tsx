@@ -15,7 +15,10 @@ function renderTitle(title: string) {
 
   return parts.map((part, index) =>
     index % 2 === 1 ? (
-      <span key={index} className="text-brand">
+      <span
+        key={index}
+        className="bg-gradient-to-r from-[#BB9AFF] via-[#ADC6FF] to-[#22D3EE] bg-clip-text text-transparent"
+      >
         {part}
       </span>
     ) : (
@@ -44,7 +47,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl sm:tracking-[-1px]">
         {renderTitle(title)}
       </h2>
       {description ? (

@@ -13,7 +13,6 @@ import {
 import {
   collaborationModels,
   mobileStyleServices,
-  processSteps,
   servicesDetailed,
   techStack,
 } from "@/data/services";
@@ -25,6 +24,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { Process } from "@/components/sections/Process";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -234,30 +234,10 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      {/* Process */}
-      <section className="section-pad bg-section-alt">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              title="Our Mobile Application **Development Process**"
-              description="Ethical Technology strives to optimize the process so your time and investment are used efficiently — with honest timelines at every step."
-            />
-          </Reveal>
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {processSteps.map((step, index) => (
-              <Reveal key={step.step} delay={index * 0.04}>
-                <li className="pro-card p-5">
-                  <span className="text-sm font-bold text-purple-600">
-                    {step.step}
-                  </span>
-                  <h3 className="mt-2 font-bold">{step.title}</h3>
-                  <p className="muted mt-2 text-sm">{step.description}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <Process
+        title="Our Mobile Application **Development Process**"
+        description="Ethical Technology strives to optimize the process so your time and investment are used efficiently — with honest timelines at every step."
+      />
 
       {/* Tech */}
       <section className="section-pad">

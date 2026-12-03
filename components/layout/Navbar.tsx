@@ -8,7 +8,6 @@ import { company } from "@/data/company";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
 type NavItem = (typeof company.nav)[number];
@@ -19,9 +18,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
-  const isHome = pathname === "/";
-  const lightNav = isHome && !scrolled && !open;
 
   if (menuPath !== pathname) {
     setMenuPath(pathname);
@@ -42,24 +38,18 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        lightNav
-          ? "bg-transparent"
-          : "border-b border-[var(--card-border)] bg-white/95 shadow-sm backdrop-blur-xl dark:bg-[#0f0e12]/95"
-      )}
-    >
-      <Container className="flex h-[80px] items-center justify-between gap-4">
-        <Logo
-          variant={lightNav ? "light" : "default"}
-          stacked={lightNav}
-        />
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border border-[var(--card-border)] bg-[var(--navbar)] px-3 py-2 shadow-lg shadow-[#7C3AED]/10 backdrop-blur-xl sm:px-5",
+          scrolled && "shadow-[#7C3AED]/25"
+        )}
+      >
+        <Logo />
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
           {company.nav.map((item) => {
-            const children =
-              "children" in item ? item.children : undefined;
+            const children = "children" in item ? item.children : undefined;
             if (children) {
               return (
                 <div
@@ -71,12 +61,10 @@ export function Navbar() {
                   <button
                     type="button"
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition",
-                      lightNav
-                        ? "text-white/95 hover:text-white"
-                        : isActive(item)
-                          ? "text-purple-600"
-                          : "text-ink-800 hover:text-purple-600 dark:text-white/90"
+                      "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition",
+                      isActive(item)
+                        ? "text-foreground"
+                        : "text-[var(--muted)] hover:bg-white/10 hover:text-foreground"
                     )}
                     aria-expanded={openDropdown === item.label}
                   >
@@ -89,12 +77,12 @@ export function Navbar() {
                       openDropdown === item.label ? "block" : "hidden"
                     )}
                   >
-                    <div className="rounded-xl border border-[var(--card-border)] bg-white py-2 shadow-soft dark:bg-ink-900">
+                    <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-solid)] py-2 shadow-soft backdrop-blur-xl">
                       {children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-4 py-2.5 text-sm text-ink-800 transition hover:bg-purple-50 hover:text-purple-600 dark:text-white/90 dark:hover:bg-white/5"
+                          className="block px-4 py-2.5 text-sm text-foreground transition hover:bg-white/10 hover:text-[#BB9AFF]"
                         >
                           {child.label}
                         </Link>
@@ -110,12 +98,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition",
-                  lightNav
-                    ? "text-white/95 hover:text-white"
-                    : isActive(item)
-                      ? "text-purple-600"
-                      : "text-ink-800 hover:text-purple-600 dark:text-white/90"
+                  "rounded-full px-3 py-2 text-sm font-medium transition",
+                  isActive(item)
+                    ? "bg-white/10 text-foreground"
+                    : "text-[var(--muted)] hover:bg-white/10 hover:text-foreground"
                 )}
               >
                 {item.label}
@@ -125,48 +111,31 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className={lightNav ? "border-white/30 bg-white/10 text-white hover:bg-white/20" : undefined} />
-          <Button
-            href="/contact"
-            variant="white"
-            size="sm"
-            className={cn(
-              "hidden sm:inline-flex",
-              !lightNav && "border-ink-900 text-ink-900 hover:bg-ink-100"
-            )}
-          >
+          <ThemeToggle />
+          <Button href="/contact" variant="gradient" size="sm" className="hidden sm:inline-flex">
             Contact us
           </Button>
           <button
             type="button"
-            className={cn(
-              "inline-flex h-10 w-10 items-center justify-center rounded-lg border xl:hidden",
-              lightNav
-                ? "border-white/40 text-white"
-                : "border-[var(--card-border)]"
-            )}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--card-border)] xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </Container>
+      </div>
 
       <div
         id="mobile-nav"
         hidden={!open}
-        className={cn(
-          "border-t border-[var(--card-border)] bg-white dark:bg-[#0f0e12] xl:hidden",
-          !open && "hidden"
-        )}
+        className={cn("mx-auto mt-2 max-w-7xl xl:hidden", !open && "hidden")}
       >
-        <Container className="flex max-h-[80vh] flex-col gap-1 overflow-y-auto py-4">
+        <div className="flex max-h-[70vh] flex-col gap-1 overflow-y-auto rounded-3xl border border-[var(--card-border)] bg-[var(--card-solid)] p-4 backdrop-blur-xl">
           {company.nav.map((item) => {
-            const children =
-              "children" in item ? item.children : undefined;
+            const children = "children" in item ? item.children : undefined;
             return (
               <div key={item.label} className="border-b border-[var(--card-border)] pb-2">
                 <Link
@@ -183,7 +152,7 @@ export function Navbar() {
                         key={child.href}
                         href={child.href}
                         onClick={() => setOpen(false)}
-                        className="block rounded-lg px-3 py-2 text-sm muted hover:text-purple-600"
+                        className="block rounded-lg px-3 py-2 text-sm text-[var(--muted)] hover:text-foreground"
                       >
                         {child.label}
                       </Link>
@@ -196,7 +165,7 @@ export function Navbar() {
           <Button href="/contact" className="mt-3 w-full">
             Contact us
           </Button>
-        </Container>
+        </div>
       </div>
     </header>
   );
