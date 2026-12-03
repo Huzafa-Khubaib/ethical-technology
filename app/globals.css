@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
+/* Class-based dark mode (next-themes) — override Tailwind v4 media default */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Provelopers-inspired tokens — keep in sync with tailwind.config.ts */
+@theme inline {
+  --color-purple-50: #f5f0ff;
+  --color-purple-100: #ede4ff;
+  --color-purple-500: #6514c5;
+  --color-purple-600: #5101c9;
+  --color-purple-700: #471cba;
+  --color-purple-800: #3a1599;
+  --color-ink-900: #17161a;
+  --color-ink-800: #232226;
+  --color-ink-700: #3a3940;
+  --color-ink-500: #6b6a73;
+  --color-ink-100: #f5f5f7;
+  --color-accent-orange: #ff8a3d;
+  --color-accent-blue: #3b82f6;
+  --color-accent-green: #22c55e;
+  --color-accent-pink: #f472b6;
+  --color-accent-yellow: #fbbf24;
+  --font-sans: var(--font-sans);
+  --shadow-soft: 0 10px 40px rgba(23, 22, 26, 0.08);
+  --shadow-card: 0 8px 30px rgba(81, 1, 201, 0.08);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #17161a;
+  --muted: #6b6a73;
+  --card: #ffffff;
+  --card-border: #ebeaef;
+  --navbar: rgba(255, 255, 255, 0.92);
+  --section-alt: #f8f7fb;
+  --ring: #5101c9;
+  --heading-accent: #5101c9;
+  --footer-bg: #17161a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #0f0e12;
+  --foreground: #f5f5f7;
+  --muted: #a8a7b0;
+  --card: #1a1920;
+  --card-border: #2e2d36;
+  --navbar: rgba(15, 14, 18, 0.92);
+  --section-alt: #16151b;
+  --ring: #8b5cf6;
+  --heading-accent: #c4b5fd;
+  --footer-bg: #0a090c;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--card-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Poppins, sans-serif;
+    min-height: 100%;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, #5101c9 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes et-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes et-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@layer utilities {
+  .animate-et-blink {
+    animation: et-blink 1s step-end infinite;
+  }
+
+  .animate-et-float {
+    animation: et-float 5.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-et-blink,
+    .animate-et-float {
+      animation: none;
+    }
+  }
+
+  .text-brand {
+    color: var(--heading-accent);
+  }
+
+  .heading-split span {
+    color: var(--heading-accent);
+  }
+
+  .bg-brand {
+    background-color: #5101c9;
+  }
+
+  .bg-section-alt {
+    background: var(--section-alt);
+  }
+
+  .card-surface {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+  }
+
+  .section-pad {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .pro-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .pro-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
 }
